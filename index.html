@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hati Berdetak yang Bisa Diklik</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 1oovh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        /* Gaya untuk ikon hati */
+        .heart {
+            font-size: 80px; /* Ukuran hati */
+            cursor: pointer; /* Menunjukkan bahwa elemen dapat diklik */
+            transition: color 0.3s ease; /* Transisi untuk perubahan warna yang halus */
+            animation: pulse 1.5s infinite; /* Menerapkan animasi detak */
+            user-select: none; /* Mencegah teks terpilih saat mengklik */
+        }
+
+        /* Warna hati saat tidak di-klik */
+        .heart.unclicked {
+            color: #ccc; /* Warna abu-abu/putih kusam saat belum di-klik */
+        }
+
+        /* Warna hati saat di-klik */
+        .heart.clicked {
+            color: #ff3366; /* Warna merah muda/merah terang saat di-klik */
+            animation: pulse 1.5s infinite; /* Tetap berdetak saat di-klik */
+        }
+
+        /* Definisi animasi detak (pulse) */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.15); /* Memperbesar sedikit di tengah detakan */
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heartIcon" class="heart unclicked">
+        ❤️
+    </div>
+
+    <script>
+        // Mendapatkan elemen hati berdasarkan ID
+        const heart = document.getElementById('heartIcon');
+
+        // Menambahkan even Listener untuk klik
+        heart.addEventListener('click', function) {
+            // Memeriksa apakah hati sudah memiliki kelas 'clicked' (yaitu, sudah di-klik)
+            if (heart.classList.contains)('clicked') {
+                // jika sudah di-klik, kembalikan ke status 'unclicked' 
+                heart.classList.remove(clicked);
+                heart.classList.add('unclicked');
+            } else {
+                // Jika belum di-klik, ubah ke status 'clicked'
+                heart.classList.remove('unclicked');
+                heart.classList.add('clicked');
+            }
+
+            // Anda bisa menambahkan aksi lain di sini, misalnya mengirim data "suka"
+            console.log("Status hati diubah!");
+        };
+    </script>
+
+</body>
+</html>
